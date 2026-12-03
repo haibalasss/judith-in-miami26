@@ -68,7 +68,7 @@ async function overpass(ll, radius) {
 
 function nextStopLL() {
   const d = curDay(), done = doneSet(d);
-  const s = d.stops.map((x, i) => [x, i]).filter(([x, i]) => !done.has(i) && x.ll !== P.home && x.ll !== P.garage)[0];
+  const s = d.stops.map((x, i) => [x, i]).filter(([x, i]) => !done.has(i) && x.ll !== P.home)[0];
   return s ? { ll: s[0].ll, label: s[0].n } : { ll: P.mbv, label: "Mary Brickell Village" };
 }
 

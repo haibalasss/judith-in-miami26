@@ -53,7 +53,7 @@ const miTxt = mi => mi < 0.1 ? "פחות מ-0.1 מייל" : `כ-${mi.toFixed(1)}
 const wTxt = m => m === 1 ? "דקה" : m + " דק'";
 function legLine(prevLL, s, fromLabel) {
   const lbl = t => `<b><bdi>${esc(t)}</bdi>:</b>`, est = `<i>הערכה</i>`;
-  if (s.leg) return `<span class="leg-t">${lbl(s.leg.from)} <bdi>🚗 ${esc(s.leg.dr)}</bdi> <bdi>(${esc(s.leg.mi)})</bdi> · ${est}</span>`;
+  if (s.leg) return `<span class="leg-t">${lbl(s.leg.from)} <bdi>🚕 ${esc(s.leg.dr)}</bdi> <bdi>(${esc(s.leg.mi)})</bdi> · ${est}</span>`;
   if (!prevLL) return "";
   const e = legEst(prevLL, s.ll), from = lbl(fromLabel || "מהתחנה הקודמת");
   if (e.mi < 0.03) return `<span class="leg-t">${from} <bdi>🚶 צמוד, דקה-שתיים ברגל</bdi> · ${est}</span>`;
@@ -219,7 +219,7 @@ function nextHTML(d) {
 }
 /* Place photos: modern photos (mostly Flickr) via the Openverse open image search API. No key needed; cached for offline. */
 const photoMem = store.get("ovgal", {});
-const NO_PHOTO = /Garage|Cooper City/i;
+const NO_PHOTO = /Cooper City/i;
 async function ovSearch(q, extra) {
   const u = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&page_size=12&mature=false&aspect_ratio=wide${extra}`;
   const r = await fetch(u, { signal: tmo(8000) }); if (!r.ok) throw new Error(r.status);
@@ -307,7 +307,7 @@ function renderDay() {
      ${d.prep ? `<div class="prep"><b>להכנה:</b> ${esc(d.prep)}</div>` : ""}</section>
    ${optHTML(d)}
    ${d.planB ? `<details class="more" id="pb-${d.d}"><summary>תוכנית ב'</summary><div class="note">${d.planB}</div></details>` : ""}
-   ${d.items && d.items.length ? `<details class="more" id="bk-${d.d}"><summary>חניה ושעות פתיחה (${d.items.length})</summary><div class="cards">${d.items.map(itemHTML).join("")}</div></details>` : ""}
+   ${d.items && d.items.length ? `<details class="more" id="bk-${d.d}"><summary>שעות פתיחה (${d.items.length})</summary><div class="cards">${d.items.map(itemHTML).join("")}</div></details>` : ""}
    ${d.events && d.events.length ? `<details class="more" id="ev-${d.d}"><summary>מה קורה בסביבה (${d.events.length})</summary>
      <div class="evts">${d.events.map(e => `<div class="evt"><b>${esc(e.n)}</b><span>${esc(e.w)} · ${esc(e.t)}</span>${e.x ? `<span>${esc(e.x)}</span>` : ""}</div>`).join("")}</div>${d.eventsNote ? `<p class="src">${esc(d.eventsNote)}</p>` : ""}</details>` : ""}`;
 }

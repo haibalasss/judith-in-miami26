@@ -2,15 +2,10 @@
    a = what it is, e = what to expect / what's around, t = golden tips.
    Researched from official sites, travel guides and reviews online (Dec 2026). Unverified details are marked as such. */
 const INFO = {
-  "Bayside Marketplace Garage": {
-    a: "החניון הצמוד ל-Bayside Marketplace, בכתובת 401 Biscayne Blvd. ממנו הולכים ברגל למרינה, לחנויות ולמסעדות.",
-    e: "חניון מקורה בכמה קומות. היציאה להולכי רגל מובילה ישר לקניון. כאן נשאר הרכב כל היום, עד הנסיעה הביתה בערב.",
-    t: ["💡 הזמנה מראש ב-SpotHero בדרך כלל זולה יותר ושומרת מקום. המחיר כ-$16-30 ליום, הערכה בלבד.", "לצלם את הקומה ואת מספר העמוד. בסוף יום ארוך קל לשכוח.", "לשמור את כרטיס החניה בארנק, לא ברכב. צריך אותו ביציאה."]
-  },
   "Bayside Marketplace והמרינה": {
     a: "קניון פתוח על שפת Biscayne Bay, שנפתח ב-1987. האדריכל Benjamin Thompson עיצב אותו בהשראת סככות שוק ישנות, ולכן הכל פתוח לרוח הים.",
     e: "שתי קומות של חנויות, דוכנים ומסעדות, מוזיקה חיה, יאכטות במרינה, ומשם יוצאים השייטים וגלגל הענק Skyviews. בעונת החגים יש קישוטים ומוזיקת חג.",
-    t: ["💡 את התמונה הכי יפה מצלמים מקצה המרינה, עם המים בחזית וגורדי השחקים של Downtown מאחור.", "בקצה הצפוני רואים מעבר לכביש את Freedom Tower, המגדל הצהוב-לבן מ-1925. שווה להצביע עליו.", "שעות היום: 10:00-22:00 (אתר רשמי). מסעדות לפעמים בשעות אחרות.", "חנות הממתקים הענקית IT'SUGAR נפתחה כאן ב-2024. לילדים זו תחנה מסוכנת לארנק."]
+    t: ["💡 להזין ב-Uber את הכתובת 401 Biscayne Blvd, Miami. משם הכל בהליכה: המרינה, החנויות והמסעדות.", "💡 את התמונה הכי יפה מצלמים מקצה המרינה, עם המים בחזית וגורדי השחקים של Downtown מאחור.", "בקצה הצפוני רואים מעבר לכביש את Freedom Tower, המגדל הצהוב-לבן מ-1925. שווה להצביע עליו.", "שעות היום: 10:00-22:00 (אתר רשמי). מסעדות לפעמים בשעות אחרות.", "חנות הממתקים הענקית IT'SUGAR נפתחה כאן ב-2024. לילדים זו תחנה מסוכנת לארנק."]
   },
   "La Cañita": {
     a: "מסעדה קובנית-קריבית של השפית Michelle Bernstein, זוכת פרס James Beard. נפתחה ב-Bayside ב-2021, עם עיצוב בהשראת מזקקת רום קריבית.",
@@ -19,7 +14,7 @@ const INFO = {
   },
   "Marshalls Downtown": {
     a: "חנות Marshalls גדולה ב-255 E Flagler St, ברחוב המסחרי ההיסטורי של מיאמי. בגדים ומותגים בהנחה, כולל מחלקת ילדים.",
-    e: "בדרך מהמכונית לחנות עוברים ב-Flagler Street, עם אורות החג שנדלקו ב-20.11. ליד החנות ממש יש שני מקומות אוכל מעניינים: Manila Kantina (פיליפיני) ו-Phở Nam (וייטנאמי).",
+    e: "בדרך מ-Bayside לחנות עוברים ב-Flagler Street, עם אורות החג שנדלקו ב-20.11. ליד החנות ממש יש שני מקומות אוכל מעניינים: Manila Kantina (פיליפיני) ו-Phở Nam (וייטנאמי).",
     t: ["💡 השעות ביום חמישי לא אומתו. אתר צד שלישי מציג 08:00-20:00. לבדוק ב-Google Maps לפני היציאה מ-Bayside.", "להכין מראש רשימת מידות של כל ילד. זה חוסך הרבה זמן במדפים.", "להזמין את ה-Uber הבא כבר מהקופה, כ-5 דקות לפני היציאה.", "אם המבחר לא מספיק, Ross נמצא 4 רחובות מערבה (רשות, למטה)."]
   },
   "Miami Circle Park והנהר": {
@@ -30,20 +25,15 @@ const INFO = {
   "Brickell City Centre": {
     a: "מרכז קניות ומגורים פתוח שנפתח ב-2016. מעל הרחובות שלו מתוח ה-Climate Ribbon, גגון ענק של פלדה וזכוכית בשטח של כ-150,000 רגל רבוע.",
     e: "הגגון נותן צל, אוסף מי גשמים ומכניס את הרוח מהמפרץ, כך שבחוץ נעים גם בחום. בפנים: H&M עם קולקציית ילדים (Level 2, North Block, Suite 281), Zara בשתי קומות ו-Häagen-Dazs (East Block 354, Level 3). פתוח היום 11:00-21:00.",
-    t: ["💡 ב-H&M קודם מחלקת הילדים. זה המקום הכי זול בקניון.", "בשנה שעברה היה במתחם צילום עם Santa. ל-2026 לא מצאתי אישור, שווה לבדוק באתר הקניון.", "אם מתעייפים, זה המקום לסיים: יש קינוח, ישיבה, ו-Uber חזרה ל-Bayside."]
+    t: ["💡 ב-H&M קודם מחלקת הילדים. זה המקום הכי זול בקניון.", "בשנה שעברה היה במתחם צילום עם Santa. ל-2026 לא מצאתי אישור, שווה לבדוק באתר הקניון.", "אם מתעייפים, זה המקום לסיים: יש קינוח, ישיבה, ו-Uber הביתה."]
   },
   "Mary Brickell Village": {
     a: "מתחם פתוח של מסעדות, בתי קפה וברים, דקות ספורות דרומה מ-Brickell City Centre. הוא נקרא על שם Mary Brickell, ממייסדי מיאמי.",
     e: "מרפסות ופינות ישיבה בחוץ, אווירה של ערב. לקינוח: Van Leeuwen Ice Cream עם ישיבה בפנים ובחוץ. לקפה וכריכים: Perricone's Marketplace & Cafe ב-15 SE 10th St, הפינה השקטה של המתחם.",
-    t: ["💡 בערב המתחם מתמלא בצעירים. לסבתא ולילדים הכי נוח ב-Perricone's או בשולחנות של Van Leeuwen.", "לאוכל אמיתי באזור יש בלשונית האוכל מקומות כמו Coyo Taco ו-Momi Ramen, כמה דקות הליכה.", "להזמין את ה-Uber חזרה כ-10 דקות לפני היציאה. בשעות הערב יש לפעמים תוספת מחיר."]
-  },
-  "חזרה לחניון Bayside": {
-    a: "חוזרים ב-Uber לחניון Bayside Marketplace Garage, 401 Biscayne Blvd.",
-    e: "הנסיעה מ-Brickell היא כ-1.2 מייל (הערכה). בערב Bayside עדיין פתוח עד 22:00.",
-    t: ["💡 להזין ב-Uber את הכתובת של החניון ולא של הקניון, כדי שהנהג יוריד ליד הכניסה הנכונה.", "לבדוק שהכרטיס של החניה בארנק לפני שעולים לרכב."]
+    t: ["💡 בערב המתחם מתמלא בצעירים. לסבתא ולילדים הכי נוח ב-Perricone's או בשולחנות של Van Leeuwen.", "לאוכל אמיתי באזור יש בלשונית האוכל מקומות כמו Coyo Taco ו-Momi Ramen, כמה דקות הליכה.", "להזמין את ה-Uber הביתה כ-10 דקות לפני היציאה. בשעות הערב יש לפעמים תוספת מחיר."]
   },
   "הביתה ל-Cooper City": {
-    a: "נסיעה הביתה לצפון, כ-27 מייל (הערכה).",
+    a: "נסיעה הביתה ב-Uber מ-Mary Brickell Village צפונה, כ-27 מייל (הערכה).",
     e: "בדרך כלל דרך I-95 צפונה. בשעה הזו התנועה קלה יותר משעות העומס, אבל כדאי לפתוח את Google Maps ולקחת את המסלול המהיר באותו רגע.",
     t: ["💡 הילדים יירדמו כנראה עוד לפני היציאה מ-Downtown.", "הגעה הביתה בסביבות 21:00 (הערכה)."]
   },
@@ -71,10 +61,10 @@ const INFO = {
 
 /* Photo search per stop (Openverse, mostly Flickr) */
 const PLACEQ = {
-  "Bayside Marketplace Garage": "Bayside Marketplace Garage", "Bayside Marketplace והמרינה": "Bayside Marketplace Miami marina",
+  "Bayside Marketplace והמרינה": "Bayside Marketplace Miami marina",
   "La Cañita": "Bayside Marketplace Miami waterfront restaurant", "Marshalls Downtown": "Flagler Street Miami",
   "Miami Circle Park והנהר": "Miami River Brickell", "Brickell City Centre": "Brickell City Centre",
-  "Mary Brickell Village": "Mary Brickell Village", "חזרה לחניון Bayside": "Bayside Marketplace night", "הביתה ל-Cooper City": "Cooper City",
+  "Mary Brickell Village": "Mary Brickell Village", "הביתה ל-Cooper City": "Cooper City",
   "Island Queen: Millionaire's Row Cruise": "Miami Star Island boat", "Skyviews Miami Observation Wheel": "Skyviews Miami wheel",
   "Ross Dress for Less, Flagler": "Burdines building Flagler Street Miami", "The Shops at Midtown Miami": "Midtown Miami"
 };
