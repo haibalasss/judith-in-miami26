@@ -3,9 +3,9 @@
    r = rating only when a published one was found (none used here), s = source, q = photo search, k = tip, hd = dishes to order,
    ks = seating with kids: y yes / t better takeaway / u unknown, kst = seating detail. Coordinates are approximate, from the street address. */
 const FOOD_AREAS = [
-  { id: "bay", n: "Bayside", ll: [25.7785, -80.1868], km: 0.45 },
-  { id: "dt", n: "Downtown ו-Flagler", ll: [25.7745, -80.1905], km: 0.8 },
-  { id: "brk", n: "Brickell", ll: [25.7655, -80.1935], km: 0.9 }
+  { day: "2026-12-03", id: "bay", n: "Bayside", ll: [25.7785, -80.1868], km: 0.45 },
+  { day: "2026-12-03", id: "dt", n: "Downtown ו-Flagler", ll: [25.7745, -80.1905], km: 0.8 },
+  { day: "2026-12-03", id: "brk", n: "Brickell", ll: [25.7655, -80.1935], km: 0.9 }
 ];
 const HD_NONE = "לא מצאתי פה מנה מיוחדת שמתאימה לטעם שלך. זה מקום טוב בעיקר לילדים ולקינוח.";
 const FOOD_PICKS = [

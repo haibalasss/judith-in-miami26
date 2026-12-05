@@ -326,3 +326,22 @@ details.more[open] > :not(summary),details.alertbox[open] > :not(summary){margin
 .mini.uber{background:#111;border-color:#111;color:#fff}
 .optsec .stops li .st-x{font-size:12px}
 h1[dir="ltr"]{text-align:right}
+
+/* ---------- Games: butterfly bingo ---------- */
+.gbar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
+.gstat{font-size:12.5px;color:var(--muted,#6b6b6b)}.gstat.ok{color:#2b7a4b}.gstat.off{color:#9a6b00}
+.gprog{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.gprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2aa876,#f2a93b);transition:width .3s}
+.gwin{padding:10px 12px;border-radius:12px;background:#fff3cd;border:1px solid #f0d27a;font-weight:700;text-align:center}
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ggrid.bon{grid-template-columns:repeat(4,1fr)}
+.gt{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:0 0 4px;border:2px solid var(--line);border-radius:12px;background:var(--card,#fff);overflow:hidden;font:inherit;color:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,border-color .2s}
+.gt:active{transform:scale(.96)}
+.gph{display:block;aspect-ratio:1/1;background:var(--line);position:relative;overflow:hidden}
+.gph img{width:100%;height:100%;object-fit:cover;display:block}
+.gem{position:absolute;inset:0;display:grid;place-items:center;font-size:28px;opacity:.6}
+.gnm{font-size:11.5px;font-weight:700;line-height:1.15;padding:0 2px}
+.gen{font-size:9.5px;opacity:.65;line-height:1.1;padding:0 2px}
+.gck{position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;border-radius:50%;background:#2aa876;color:#fff;font-weight:900;display:none;place-items:center;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.gt.on{border-color:#2aa876;background:#e8f7ef}.gt.on .gck{display:grid}.gt.on .gph img{opacity:.55}
+.gt.line{border-color:#f2a93b;box-shadow:0 0 0 2px #f2a93b55;background:#fff6e0}
+@media (prefers-reduced-motion:reduce){.gt{transition:none}}

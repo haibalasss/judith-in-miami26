@@ -23,5 +23,20 @@ const SCENES = {
       <path d="M176 124 h40 M182 132 h28 M188 140 h16" stroke="#FFE2A8" stroke-width="1.4" opacity=".55"/>
       ${boats}
       ${palm(22,160,70,6,"#132433")}${palm(44,160,54,-6,"#132433")}${palm(352,160,82,-8,"#132433")}${palm(380,160,62,6,"#132433")}`; }}
+  ,keywest:{label:"Key West · שקיעה על האיים", hdr:"#2A5A74", svg:()=>{
+    let houses="", wins=""; 
+    [[10,30,26],[46,24,22],[78,34,28],[118,26,24],[286,30,26],[322,36,30],[360,26,24]].forEach(([x,w,h])=>{
+      houses+=`<rect x="${x}" y="${116-h}" width="${w}" height="${h}"/><path d="M${x-3} ${116-h} L${x+w/2} ${116-h-14} L${x+w+3} ${116-h}Z"/>`;
+      wins+=`<rect x="${x+5}" y="${116-h+7}" width="4" height="5"/><rect x="${x+w-10}" y="${116-h+7}" width="4" height="5"/>`; });
+    let boats=""; [[70,132],[210,138],[330,130]].forEach(([x,y])=>{ boats+=`<path d="M${x} ${y} h24 l-4 5 h-16Z" fill="#F7F1E6"/><path d="M${x+11} ${y} v-18 l10 17Z" fill="#F7F1E6" opacity=".92"/>`; });
+    return `<defs><linearGradient id="kws" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A5A74"/><stop offset=".45" stop-color="#E5806B"/><stop offset=".85" stop-color="#FFC27A"/></linearGradient>
+      <linearGradient id="kww" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F7F92"/><stop offset="1" stop-color="#143A4C"/></linearGradient></defs>
+      <rect width="400" height="160" fill="url(#kws)"/><circle cx="214" cy="112" r="30" fill="#FFE0A0" opacity=".92"/>
+      <g fill="#33405A" opacity=".9">${houses}</g><g fill="#FFE0A0" opacity=".8">${wins}</g>
+      <g><path d="M186 118 L190 52 H206 L210 118Z" fill="#F4EDE0"/><path d="M188.6 84 H207.4 M187.6 100 H208.4" stroke="#33405A" stroke-width="3" opacity=".5"/><rect x="187" y="44" width="22" height="10" fill="#222A3C"/><path d="M185 44 L198 32 L211 44Z" fill="#222A3C"/><rect x="194" y="46" width="8" height="6" fill="#FFE0A0"/></g>
+      <rect y="116" width="400" height="44" fill="url(#kww)"/>
+      <path d="M184 124 h60 M192 132 h44 M200 140 h28" stroke="#FFE0A0" stroke-width="1.4" opacity=".55"/>
+      ${boats}
+      ${palm(24,160,74,6,"#132433")}${palm(48,160,56,-6,"#132433")}${palm(356,160,84,-8,"#132433")}${palm(382,160,62,6,"#132433")}`; }}
 };
 function sceneSVG(k){ return `<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">${SCENES[k].svg()}</svg>`; }

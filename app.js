@@ -17,7 +17,7 @@ const tmo = ms => (AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined);
 const TZ = "America/New_York";
 
 /* ---------- state ---------- */
-let view = store.get("mia:view", "days"); if (!["days", "discover", "food", "pack"].includes(view)) view = "days";
+let view = store.get("mia:view", "days"); if (!["days", "discover", "food", "games", "pack"].includes(view)) view = "days";
 let today = new Date().toLocaleDateString("en-CA", { timeZone: TZ });
 function refreshToday() { const t = new Date().toLocaleDateString("en-CA", { timeZone: TZ }); if (t !== today) { today = t; if (typeof render === "function") render(); } }
 let dayIdx = 0;
@@ -51,12 +51,13 @@ function legEst(a, b) {
 }
 const miTxt = mi => mi < 0.1 ? "פחות מ-0.1 מייל" : `כ-${mi.toFixed(1)} מייל`;
 const wTxt = m => m === 1 ? "דקה" : m + " דק'";
-function legLine(prevLL, s, fromLabel) {
+function legLine(prevLL, s, fromLabel, car) {
   const lbl = t => `<b><bdi>${esc(t)}</bdi>:</b>`, est = `<i>הערכה</i>`;
   if (s.leg) return `<span class="leg-t">${lbl(s.leg.from)} <bdi>🚕 ${esc(s.leg.dr)}</bdi> <bdi>(${esc(s.leg.mi)})</bdi> · ${est}</span>`;
   if (!prevLL) return "";
   const e = legEst(prevLL, s.ll), from = lbl(fromLabel || "מהתחנה הקודמת");
   if (e.mi < 0.03) return `<span class="leg-t">${from} <bdi>🚶 צמוד, דקה-שתיים ברגל</bdi> · ${est}</span>`;
+  if (car) { const cd = Math.max(3, Math.round(3 + e.mi * 3)); return `<span class="leg-t">${from} ${e.mi < 0.35 ? `<bdi>🚶 ${wTxt(e.walk)} בהליכה</bdi> <bdi>(${miTxt(e.mi)})</bdi>` : `<bdi>🚗 ${wTxt(cd)} בנסיעה</bdi> <bdi>(${miTxt(e.mi)})</bdi>${e.mi < 0.8 ? ` · <bdi>🚶 ${wTxt(e.walk)} בהליכה</bdi>` : ""}`} · ${est}</span>`; }
   return `<span class="leg-t">${from} <bdi>🚶 ${wTxt(e.walk)} בהליכה</bdi> <bdi>(${miTxt(e.mi)})</bdi> · <bdi>🚕 ${wTxt(e.drive)} בנסיעה</bdi> · ${est}</span>`;
 }
 function legButtons(s) {
@@ -266,7 +267,7 @@ function stopLI(d, s, i, key, numHTML, prevLL, fromLabel, cls) {
   return `<li class="${cls || ""}">${numHTML}
     ${inf ? `<button class="st-b st-btn" data-info="${key}" aria-expanded="${op}">${body}<span class="st-more">${op ? "סגירה ▲" : "מה זה? ▼"}</span></button>` : `<div class="st-b">${body}</div>`}
     <a class="nav" href="${gdest(s.addr || s.ll, s.drive ? "driving" : "")}" target="_blank" rel="noopener" aria-label="ניווט אל ${esc(s.n)}">➤</a>
-    <div class="leg">${legLine(prevLL, s, fromLabel)}${legButtons(s)}</div>
+    <div class="leg">${legLine(prevLL, s, fromLabel, d.mode === "car")}${legButtons(s)}</div>
     ${op ? infoHTML(inf, s.n) : ""}</li>`;
 }
 function stopsHTML(d) {
@@ -277,10 +278,11 @@ function stopsHTML(d) {
 }
 function optHTML(d) {
   if (!d.opt || !d.opt.length) return "";
+  const ob = d.optBase || { ll: P.bayside, n: "מ-Bayside" }, car = d.mode === "car";
   return `<section class="route optsec"><h3 class="sect-title">אופציונלי, מחליטים במהלך היום</h3>
-    <ol class="stops">${d.opt.map((o, i) => stopLI(d, Object.assign({}, o, { i: null, optUber: o.ll !== P.iq && o.ll !== P.sky, x: o.tag + ". " + o.x + " " + o.f }), i, "o:" + i,
-      `<span class="num fnum" aria-hidden="true">${o.i}</span>`, P.bayside, "מ-Bayside", "opt")).join("")}</ol>
-    <p class="src">הזמנים מ-Bayside הם הערכה לפי מרחק. השייט והגלגל נמצאים בתוך Bayside, ולכן אין להם כפתור Uber.</p></section>`;
+    <ol class="stops">${d.opt.map((o, i) => stopLI(d, Object.assign({}, o, { i: null, optUber: !car && o.ll !== P.iq && o.ll !== P.sky, x: o.tag + ". " + o.x + " " + o.f }), i, "o:" + i,
+      `<span class="num fnum" aria-hidden="true">${o.i}</span>`, ob.ll, ob.n, "opt")).join("")}</ol>
+    <p class="src">${esc(d.optNote || "הזמנים מ-Bayside הם הערכה לפי מרחק. השייט והגלגל נמצאים בתוך Bayside, ולכן אין להם כפתור Uber.")}</p></section>`;
 }
 function remindHTML(d) {
   if (d.d !== today) return "";
@@ -298,7 +300,7 @@ function renderDay() {
      <span class="meta"><span>יום ${dayIdx + 1} מתוך ${DAYS.length} · ${d.dow}, ${dateStr}</span><span>בסוף היום: <b>${esc(d.sleep)}</b></span></span></div></section>
    ${remindHTML(d)}
    ${wxHTML(d)}
-   <details class="alertbox" id="alerts" open><summary>חשוב לדעת (${ALERTS.length})</summary><div class="alerts">${ALERTS.map(a => `<div class="alert ${a.lvl}"><span class="dot"></span><div>${a.t}</div></div>`).join("")}</div></details>
+   <details class="alertbox" id="alerts" open><summary>חשוב לדעת (${(d.alerts || ALERTS).length})</summary><div class="alerts">${(d.alerts || ALERTS).map(a => `<div class="alert ${a.lvl}"><span class="dot"></span><div>${a.t}</div></div>`).join("")}</div></details>
    ${nextHTML(d)}
    <section class="route"><div class="route-h"><h3 class="sect-title">מסלול היום</h3>
      <div class="actions"><button class="btn" id="mapbtn" type="button">🗺️ מפה</button><a class="btn" href="${routeURL(d)}" target="_blank" rel="noopener">מסלול בגוגל מפות</a></div></div>
@@ -340,7 +342,7 @@ function render() {
   if (mapInst) { mapInst.remove(); mapInst = null; }
   /* Never leave the screen blank: if a tab's code is not loaded yet or throws, show a retry button. */
   let html;
-  try { html = view === "days" ? renderDay() : view === "food" ? renderFood() : view === "discover" ? renderDiscover() : renderPack(); }
+  try { html = view === "days" ? renderDay() : view === "food" ? renderFood() : view === "discover" ? renderDiscover() : view === "games" ? renderGames() : renderPack(); }
   catch (err) {
     console.error(err);
     if (document.readyState !== "complete" && !render.retry) { render.retry = true; addEventListener("load", () => { render.retry = false; render(); }, { once: true }); }
@@ -349,6 +351,7 @@ function render() {
   $("#view").innerHTML = html;
   const rb = $("#retrybtn"); if (rb) rb.onclick = () => render();
   if (view === "food" && typeof initFood === "function" && !rb) initFood();
+  if (view === "games" && typeof initGames === "function" && !rb) initGames();
   open.forEach(([id, o]) => { const el = id && document.getElementById(id); if (el) el.open = o; });
   hydrateImages($("#view"));
   if (view === "days" && !rb) { $("#mapbtn").onclick = () => { const m = $("#map"); if (!m.hidden) { m.hidden = true; if (mapInst) { mapInst.remove(); mapInst = null; } } else showMap(d); };

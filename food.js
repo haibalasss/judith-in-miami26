@@ -69,7 +69,9 @@ async function overpass(ll, radius) {
 function nextStopLL() {
   const d = curDay(), done = doneSet(d);
   const s = d.stops.map((x, i) => [x, i]).filter(([x, i]) => !done.has(i) && x.ll !== P.home)[0];
-  return s ? { ll: s[0].ll, label: s[0].n } : { ll: P.mbv, label: "Mary Brickell Village" };
+  if (s) return { ll: s[0].ll, label: s[0].n };
+  const last = d.stops.filter(x => x.ll !== P.home).slice(-1)[0] || d.stops[0];
+  return { ll: last.ll, label: last.n };
 }
 
 function getGPS() {
@@ -218,10 +220,11 @@ function osmSeating(t) {
 }
 function seatHTML(code, txt) { return code ? `<div class="seat seat-${code}"><h4>🪑 ישיבה עם ילדים</h4><p><b>${KS_LABEL[code]}</b>${txt ? " · " + esc(txt) : ""}</p></div>` : ""; }
 
-function curArea(ll) { return FOOD.areaSel ? FOOD_AREAS.find(a => a.id === FOOD.areaSel) : ll && areaFor(ll); }
+const dayAreas = () => FOOD_AREAS.filter(a => a.day === curDay().d);
+function curArea(ll) { const sel = FOOD.areaSel && dayAreas().find(a => a.id === FOOD.areaSel); return sel || (ll && areaFor(ll)); }
 function areaFor(ll) {
   let best = null, bd = 1e12;
-  FOOD_AREAS.forEach(a => { const d = haversine(ll, a.ll); if (d < a.km * 1000 && d < bd) { bd = d; best = a; } });
+  dayAreas().forEach(a => { const d = haversine(ll, a.ll); if (d < a.km * 1000 && d < bd) { bd = d; best = a; } });
   return best;
 }
 const normName = n => (n || "").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -238,7 +241,7 @@ function pickInfoHTML(p) {
 let mustAll = false;
 function mustHTML(ll) {
   const a = curArea(ll);
-  const list = MUST_TRY.map((m, i) => [m, i]).filter(([m]) => mustAll || !a || [].concat(m.a).includes(a.id)).sort((x, y) => (y[0].tr ? 1 : 0) - (x[0].tr ? 1 : 0));
+  const list = MUST_TRY.map((m, i) => [m, i]).filter(([m]) => [].concat(m.a).some(id => dayAreas().some(x => x.id === id))).filter(([m]) => mustAll || !a || [].concat(m.a).includes(a.id)).sort((x, y) => (y[0].tr ? 1 : 0) - (x[0].tr ? 1 : 0));
   if (!list.length) return a ? `<section class="picks must"><div class="must-h"><h3 class="sect-title">🔥 מנות שחייבים לטעום: ${esc(a.n)}</h3><button class="linkbtn" id="mustall" type="button">כל המסלול</button></div><p class="src">באזור הזה לא מצאתי מנה שמצדיקה עצירה מיוחדת. עדיף פיקניק או ארוחה פשוטה, ולחסוך את התיאבון ליעד הבא.</p></section>` : "";
   return `<section class="picks must"><div class="must-h"><h3 class="sect-title">🔥 מנות שחייבים לטעום${!mustAll && a ? ": " + esc(a.n) : ": כל המסלול"}</h3>
       <button class="linkbtn" id="mustall" type="button">${mustAll ? "רק האזור שלי" : "כל המסלול"}</button></div>
@@ -267,7 +270,7 @@ function picksHTML(ll) {
     <ol class="stops foods">${list.map(([p, i]) => `<li><span class="num fnum pk" aria-hidden="true">${p.r ? p.r : "★"}</span>
       <button class="st-b st-btn" data-pick="${i}" aria-expanded="false"><span class="st-n" dir="auto">${esc(p.n)}</span>
         <span class="st-x">${esc(p.t)} · ${p.r ? `⭐ ${p.r} · ` : ""}${esc(p.s)}${KS_SHORT[p.ks] ? ` · <b class="ks ks-${p.ks}">${KS_SHORT[p.ks]}</b>` : ""}</span><span class="st-more">מה זה? ▼</span></button><span></span></li>`).join("")}</ol>
-    <p class="src">נבחרו לפי The Infatuation, Time Out, Miami New Times ומדריך מישלן (דצמבר 2026). לא מוצג דירוג כשלא מצאתי דירוג מאומת. שעות ומחירים כדאי לבדוק לפני שהולכים.</p></section>`;
+    <p class="src">נבחרו לפי המקורות שמצוינים ליד כל מקום (דצמבר 2026). לא מוצג דירוג כשלא מצאתי דירוג מאומת. שעות ומחירים כדאי לבדוק לפני שהולכים.</p></section>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-pick]"); if (!b) return;
   const li = b.closest("li"), p = FOOD_PICKS[+b.dataset.pick], old = li.querySelector(".sinfo"), open = !old;
@@ -315,7 +318,7 @@ async function sendToClaude(btn) {
 }
 
 function areaChipsHTML() {
-  return `<div class="dchips" id="areachips"><button class="dchip" data-area="" aria-pressed="${!FOOD.areaSel}">🧭 לפי המיקום</button>${FOOD_AREAS.map(a => `<button class="dchip" data-area="${a.id}" aria-pressed="${FOOD.areaSel === a.id}">${esc(a.n)}</button>`).join("")}</div>`;
+  return `<div class="dchips" id="areachips"><button class="dchip" data-area="" aria-pressed="${!FOOD.areaSel}">🧭 לפי המיקום</button>${dayAreas().map(a => `<button class="dchip" data-area="${a.id}" aria-pressed="${FOOD.areaSel === a.id}">${esc(a.n)}</button>`).join("")}</div>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-area]"); if (!b) return;
   FOOD.areaSel = b.dataset.area || null; document.querySelectorAll("[data-area]").forEach(x => x.setAttribute("aria-pressed", (x.dataset.area || null) === FOOD.areaSel));
