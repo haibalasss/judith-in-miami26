@@ -36,7 +36,7 @@ function renderDiscover() {
         <button class="st-b st-btn" data-disc="${x.id}" aria-expanded="false"><span class="st-n">${esc(x.n)}</span><span class="st-x">${cn}</span><span class="st-more">עוד ▼</span></button>
         <button class="heart" data-fav="${x.id}" aria-pressed="${fav}" aria-label="שמירה">${fav ? "❤️" : "🤍"}</button></li>`; }).join("")}</ol>`
       : `<p class="src">${discFilter === "fav" ? "עוד לא שמרתם כלום. לוחצים 🤍 ליד מה שמעניין." : "אין פריטים בקטגוריה הזו."}</p>`}
-    <p class="src">נאסף ממדריכי טיולים, ויקיפדיה, Time Out, The Infatuation ומדריך מישלן (דצמבר 2026). כדאי לבדוק שעות לפני שהולכים.</p></section>`;
+    <p class="src">נאסף מאתרים רשמיים, ויקיפדיה ומדריכי טיולים (דצמבר 2026). כדאי לבדוק שעות לפני שהולכים.</p></section>`;
 }
 function discItem(id) { const [dd, i] = [id.slice(0, 10), +id.slice(11)]; return DISCOVER[dd][i]; }
 document.addEventListener("click", e => {
@@ -52,3 +52,4 @@ document.addEventListener("click", e => {
     ${x.ll ? `<div class="actions"><a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=${x.ll.join(",")}" target="_blank" rel="noopener">🧭 ניווט</a></div>` : ""}</div>`);
   hydrateImages(li);
 });
+DISCOVER["2026-12-05"] = KW_DISCOVER;

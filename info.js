@@ -68,3 +68,4 @@ const PLACEQ = {
   "Island Queen: Millionaire's Row Cruise": "Miami Star Island boat", "Skyviews Miami Observation Wheel": "Skyviews Miami wheel",
   "Ross Dress for Less, Flagler": "Burdines building Flagler Street Miami", "The Shops at Midtown Miami": "Midtown Miami"
 };
+Object.assign(INFO, KW_INFO); Object.assign(PLACEQ, KW_PLACEQ);

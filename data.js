@@ -76,3 +76,5 @@ const WXSTATIC = { "2026-12-03|mia": { c: 1, hi: 26, lo: 19, p: 10, est: true } 
 const PACK = ["כרטיס אשראי שמחובר ל-Uber", "אפליקציית Uber מעודכנת ומחוברת", "טלפונים טעונים וסוללה ניידת",
   "בקבוקי מים", "כובע, משקפי שמש וקרם הגנה", "שכבה דקה לערב ליד המים", "נעליים נוחות להליכה", "תרופות קבועות", "שקית לקניות", "רשימת מידות של הילדים"];
 
+/* Key West, Saturday 5.12.2026 (content in keywest-content.js) */
+DAYS.push(KW_DAY); LOCS.kw = KW_LOC; WXSTATIC["2026-12-05|kw"] = KW_WXSTATIC; WXTIP["2026-12-05|kw"] = KW_WXTIP; PACK.push(...KW_PACK);

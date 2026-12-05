@@ -130,3 +130,4 @@ const MUST_TRY = [
     w: "מוחמרה היא ממרח של פלפלים אדומים קלויים, אגוזי מלך ורכז רימונים: מתוק, חמצמץ ומעושן. על מאפה חם ישר מהתנור.",
     l: "מאפה עגול ושטוח מכוסה ממרח אדום.", v: "טעים, ופשוט. השעות של הטראק לא אומתו.", ll: [25.7622, -80.1937], q: "muhammara flatbread" }
 ];
+KW_FOOD_AREAS.forEach(a => FOOD_AREAS.push(Object.assign({ day: "2026-12-05" }, a))); FOOD_PICKS.push(...KW_FOOD_PICKS); MUST_TRY.push(...KW_MUST);

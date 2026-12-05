@@ -57,3 +57,4 @@ document.addEventListener("click", e => {
   const sp = e.target.closest("#storyb p[data-p], .story h3[data-p]"); if (sp) { ttsPlay(+sp.dataset.p); return; }
   if (e.target.closest("#storymore")) { const b = document.getElementById("storyb"), m = document.getElementById("storymore"); const open = b.classList.toggle("open"); m.textContent = open ? "סגירה ▲" : "המשך לקרוא ▼"; }
 });
+STORIES["2026-12-05"] = KW_STORY;
