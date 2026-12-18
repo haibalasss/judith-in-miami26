@@ -221,7 +221,7 @@ function osmSeating(t) {
 function seatHTML(code, txt) { return code ? `<div class="seat seat-${code}"><h4>🪑 ישיבה עם ילדים</h4><p><b>${KS_LABEL[code]}</b>${txt ? " · " + esc(txt) : ""}</p></div>` : ""; }
 
 const dayAreas = () => FOOD_AREAS.filter(a => a.day === curDay().d);
-function curArea(ll) { const sel = FOOD.areaSel && dayAreas().find(a => a.id === FOOD.areaSel); return sel || (ll && areaFor(ll)); }
+function curArea(ll) { const sel = FOOD.areaSel && dayAreas().find(a => a.id === FOOD.areaSel); return sel || (ll && areaFor(ll)) || dayAreas()[0]; }
 function areaFor(ll) {
   let best = null, bd = 1e12;
   dayAreas().forEach(a => { const d = haversine(ll, a.ll); if (d < a.km * 1000 && d < bd) { bd = d; best = a; } });
@@ -247,11 +247,11 @@ function mustHTML(ll) {
       <button class="linkbtn" id="mustall" type="button">${mustAll ? "רק האזור שלי" : "כל המסלול"}</button></div>
     <ol class="stops foods">${list.map(([m, i]) => `<li><span class="num fnum mk" aria-hidden="true">🔥</span>
       <button class="st-b st-btn" data-must="${i}" aria-expanded="false"><span class="st-n" dir="auto">${esc(m.d)}</span>
-        <span class="st-x" dir="auto">${esc(m.p)} · ${esc(m.c)}${m.tr ? ` · <b class="trop">🥭 ניגוד טרופי</b>` : ""}</span><span class="st-more">למה זה מיוחד? ▼</span></button><span></span></li>`).join("")}</ol></section>`;
+        <span class="st-x" dir="auto">${esc(m.p)} · ${esc(m.c)}${m.tr ? ` · <b class="trop">⚡ ניגוד טעמים</b>` : ""}</span><span class="st-more">למה זה מיוחד? ▼</span></button><span></span></li>`).join("")}</ol></section>`;
 }
 function mustInfoHTML(m) {
   return `<div class="sinfo"><div class="simg" data-q="${esc(m.q)}" data-note="תמונה להמחשה"><span class="sk"></span></div>
-    <div><h4>למה זה מיוחד</h4><p>${esc(m.w)}</p></div>${m.tr ? `<div class="tropbox"><h4>🥭 ניגוד טרופי</h4><p>${esc(m.tr)}</p></div>` : ""}<div><h4>איך זה נראה</h4><p>${esc(m.l)}</p></div>
+    <div><h4>למה זה מיוחד</h4><p>${esc(m.w)}</p></div>${m.tr ? `<div class="tropbox"><h4>⚡ ניגוד טעמים</h4><p>${esc(m.tr)}</p></div>` : ""}<div><h4>איך זה נראה</h4><p>${esc(m.l)}</p></div>
     <div class="verdict"><h4>⚖️ טעים או רק יפה?</h4><p>${esc(m.v)}</p></div>
     ${m.t ? `<div class="gold"><h4>טיפ זהב</h4><p>${esc(m.t)}</p></div>` : ""}
     <div class="actions"><a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=${m.ll.join(",")}" target="_blank" rel="noopener">🧭 ניווט</a></div></div>`;
