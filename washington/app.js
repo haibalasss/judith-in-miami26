@@ -407,3 +407,25 @@ if ("serviceWorker" in navigator && location.protocol === "https:" && location.h
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
   navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => { });
 }
+
+/* ---------- Large text: a per-phone switch (saved on this phone only). Scales every font size in style.css by 1.3, layout stays. ---------- */
+function buildBigCSS() {
+  const out = [], S = 1.3;
+  const walk = (rules, wrap) => { for (const r of rules) {
+    if (r.cssRules && r.media) { walk(r.cssRules, "@media " + r.media.mediaText); continue; }
+    if (!r.style || !r.selectorText) continue;
+    const m = /^([\d.]+)px$/.exec(r.style.fontSize || ""); if (!m) continue;
+    const sel = r.selectorText.split(",").map(s => s.trim().startsWith(":root") ? s : "html.big " + s.trim()).join(",");
+    const rule = `${sel}{font-size:${(m[1] * S).toFixed(1)}px}`;
+    out.push(wrap ? `${wrap}{${rule}}` : rule); } };
+  for (const sh of document.styleSheets) { try { walk(sh.cssRules, ""); } catch (e) { } }
+  out.push("html.big body{font-size:19.5px}");
+  const st = document.createElement("style"); st.id = "bigcss"; st.textContent = out.join("\n"); document.head.appendChild(st);
+}
+function applyBig(on) {
+  if (on && !document.getElementById("bigcss")) buildBigCSS();
+  document.documentElement.classList.toggle("big", on);
+  const b = $("#bigbtn"); if (b) { b.setAttribute("aria-pressed", on); b.textContent = on ? "אותיות רגילות" : "אותיות גדולות"; }
+}
+applyBig(store.get("dc:big", false));
+$("#bigbtn").onclick = () => { const on = !store.get("dc:big", false); store.set("dc:big", on); applyBig(on); };
