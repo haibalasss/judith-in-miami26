@@ -69,10 +69,10 @@ const DAYS = [
        x: "שוק מקורה מ-1873, רחוב אחד צפונה. בשבת יש בחוץ דוכני אמנים ואיכרים. 15 דקות להסתכל, אם הספקתם." },
      { t: "09:40", n: "U.S. Capitol Visitor Center", ll: P.capitol, i: "🏛️", uber: true, addr: "U.S. Capitol Visitor Center, First St NE, Washington, DC 20515",
        metro: "או 20 דק' הליכה", x: "סיור מודרך של כשעה: הקריפטה, הרוטונדה ו-Statuary Hall. להגיע 20 דקות לפני השעה בכרטיס." },
+     { t: "13:55", n: "United States Botanic Garden", ll: P.usbg, i: "🚂", addr: "United States Botanic Garden, 100 Maryland Ave SW, Washington, DC 20001",
+       metro: "5 דק' הליכה מהקפיטול", x: "תערוכת החג: רכבות בין 37 דגמים של פארקים לאומיים מחלקי צמחים, ואלפי פוינסטיות. חינם, בלי כרטיסים. כ-45 דקות, ומשם 10 דקות הליכה ל-Air and Space." },
      { t: "14:50", n: "National Air and Space Museum", ll: P.nasm, i: "🚀", addr: "National Air and Space Museum, 650 Jefferson Dr SW, Washington, DC 20560",
        x: "צריך כרטיס חינם בשעה קבועה לכל אחד. אם הכרטיס של 12:00 כבר לא תקף, להזמין באתר כרטיס ל-14:00 או 15:00. ה-Wright Flyer, ה-Spirit of St. Louis, אפולו 11 וסלע מהירח שנוגעים בו." },
-     { t: "14:00", n: "Mitsitam Native Foods Cafe", ll: P.mitsitam, i: "🌽", addr: "National Museum of the American Indian, 4th St & Independence Ave SW, Washington, DC 20560",
-       x: "10 דקות הליכה מהקפיטול. נסגר ב-15:00, אז מגיעים ישר. טאקו על פריי-ברד ובשר ביזון. חלופה: Mars Café בתוך Air and Space." },
      { t: "16:10", n: "The People's House: A White House Experience", ll: P.peoples, i: "🇺🇸", uber: true, addr: "The People's House, 1700 Pennsylvania Ave NW, Washington, DC 20006",
        x: "העתק מלא של החדר הסגלגל, דגם של כל הבית הלבן וחדר המצב. נסגר ב-17:00. Uber מ-Air and Space, כ-10 דקות. לצאת מהמוזיאון עד 16:00." },
      { t: "17:00", n: "The White House מ-Lafayette Square", ll: P.whitehouse, i: "📸", addr: "Lafayette Square, Washington, DC 20006",
@@ -83,8 +83,6 @@ const DAYS = [
        x: "Uber חזרה ל-Navy Yard. אפשרויות בלשונית אוכל, כולל Any Day Now ו-Silver Diner." }
    ],
    opt: [
-     { n: "United States Botanic Garden", ll: P.usbg, i: "🚂", tag: "לא נכנס היום", addr: "United States Botanic Garden, 100 Maryland Ave SW, Washington, DC 20001",
-       x: "תערוכת הרכבות והדגמים מחלקי צמחים. חינם, בלי כרטיסים.", f: "פתוח כל יום 10:00-17:00, גם מחר. אפשר מחר אחרי מוזיאון הטבע, כ-15 דקות נסיעה." },
      { n: "Washington Monument", ll: P.monument, i: "🗼", tag: "צילום מה-Ellipse", addr: "Washington Monument, 2 15th St NW, Washington, DC 20024",
        x: "יצא מהמסלול כדי להספיק את People's House. רואים אותו מואר מהעץ.", f: "רק אם Air and Space נגמר מוקדם." },
      { n: "Library of Congress", ll: P.loc, i: "📚", tag: "ליד הקפיטול", addr: "Library of Congress Thomas Jefferson Building, 10 First St SE, Washington, DC 20540",
@@ -98,8 +96,8 @@ const DAYS = [
    ],
    optBase: { ll: P.capitol, n: "מהקפיטול" },
    alerts: [
-     { lvl: "warn", t: "<b>עודכן ב-13:45, יוצאים מהקפיטול:</b> הגן הבוטני והאובליסק יצאו מהמסלול. קודם צהריים, כי Mitsitam נסגר ב-15:00, ואז Air and Space. לבדוק עכשיו אם הכרטיס של 12:00 עדיין תקף, ואם לא, להזמין כרטיס ל-15:00." },
-     { lvl: "warn", t: "<b>The People's House נסגר ב-17:00.</b> לצאת מ-Air and Space עד 16:00. אם אין כרטיסים ל-Air and Space, נכנסים במקום למוזיאון האינדיאני שבו אוכלים, הוא בלי כרטיסים, ומגיעים ל-People's House מוקדם." },
+     { lvl: "warn", t: "<b>עודכן ב-13:45, יוצאים מהקפיטול:</b> כבר אכלנו, אז אין עצירת צהריים. הגן הבוטני ואז Air and Space. האובליסק רק כצילום מהעץ בערב. לבדוק עכשיו אם הכרטיס של 12:00 עדיין תקף, ואם לא, להזמין כרטיס ל-15:00." },
+     { lvl: "warn", t: "<b>The People's House נסגר ב-17:00.</b> לצאת מ-Air and Space עד 16:00. אם אין כרטיסים ל-Air and Space, נכנסים במקום למוזיאון האינדיאני השכן, ומגיעים ל-People's House מוקדם." },
      { lvl: "good", t: "<b>המסלול הולך ממזרח למערב בלי לחזור אחורה:</b> Capitol Hill, הקפיטול, הגן הבוטני, לאורך ה-Mall ל-Air and Space, האובליסק, ומשם צפונה לבית הלבן ולעץ." },
      ALERTS[0]
    ],
