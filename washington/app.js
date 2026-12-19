@@ -17,7 +17,7 @@ const tmo = ms => (AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined);
 const TZ = "America/New_York";
 
 /* ---------- state ---------- */
-let view = store.get("dc:view", "days"); if (!["days", "discover", "food", "docs", "pack"].includes(view)) view = "days";
+let view = store.get("dc:view", "days"); if (!["days", "discover", "learn", "food", "docs", "pack"].includes(view)) view = "days";
 let today = new Date().toLocaleDateString("en-CA", { timeZone: TZ });
 function refreshToday() { const t = new Date().toLocaleDateString("en-CA", { timeZone: TZ }); if (t !== today) { today = t; if (typeof render === "function") render(); } }
 let dayIdx = 0;
@@ -356,7 +356,7 @@ function render() {
   if (mapInst) { mapInst.remove(); mapInst = null; }
   /* Never leave the screen blank: if a tab's code is not loaded yet or throws, show a retry button. */
   let html;
-  try { html = view === "days" ? renderDay() : view === "food" ? renderFood() : view === "discover" ? renderDiscover() : view === "docs" ? renderDocs() : renderPack(); }
+  try { html = view === "days" ? renderDay() : view === "food" ? renderFood() : view === "discover" ? renderDiscover() : view === "learn" ? renderLearn() : view === "docs" ? renderDocs() : renderPack(); }
   catch (err) {
     console.error(err);
     if (document.readyState !== "complete" && !render.retry) { render.retry = true; addEventListener("load", () => { render.retry = false; render(); }, { once: true }); }
