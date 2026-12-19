@@ -221,24 +221,37 @@ function nextHTML(d) {
     ${after ? `<div class="nx-after">אחר כך: ${esc(after[0].n)}</div>` : ""}</section>`;
 }
 /* Place photos: modern photos (mostly Flickr) via the Openverse open image search API. No key needed; cached for offline. */
-const photoMem = store.get("ovgal", {});
+const photoMem = store.get("cmgal", {}); store.del("ovgal");
 const NO_PHOTO = /^$/;
 async function ovSearch(q, extra) {
   const u = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&page_size=12&mature=false&aspect_ratio=wide${extra}`;
   const r = await fetch(u, { signal: tmo(8000) }); if (!r.ok) throw new Error(r.status);
   return (await r.json()).results || [];
 }
+/* Wikimedia Commons search (allows browser requests, no key). Openverse stays as a fallback. */
+const txt = h => { const d = document.createElement("div"); d.innerHTML = h || ""; return (d.textContent || "").trim().slice(0, 60); };
+async function cmSearch(q) {
+  const u = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=15"
+    + "&gsrsearch=" + encodeURIComponent(q + " filetype:bitmap") + "&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1000&iiextmetadatafilter=Artist|LicenseShortName";
+  const r = await fetch(u, { signal: tmo(8000) }); if (!r.ok) throw new Error(r.status);
+  const pages = Object.values(((await r.json()).query || {}).pages || {}).sort((x, y) => (x.index || 0) - (y.index || 0));
+  return pages.map(p => { const ii = (p.imageinfo || [])[0] || {}, md = ii.extmetadata || {};
+    return { ok: /jpeg|png/.test(ii.mime || "") && (ii.width || 0) >= 800 && !/map|logo|diagram|plan\b|seal/i.test(p.title || ""),
+      src: ii.thumburl || ii.url, full: ii.url, cap: (p.title || "").replace(/^File:|\.\w+$/g, ""), by: txt(md.Artist && md.Artist.value),
+      lic: (md.LicenseShortName && md.LicenseShortName.value || "").toUpperCase(), page: ii.descriptionurl || ii.url, id: p.pageid }; }).filter(x => x.ok && x.src);
+}
 async function placePhotos(q) {
   if (photoMem[q]) return photoMem[q];
-  let res = [];
-  try {
-    res = await ovSearch(q, "&source=flickr");
-    if (res.length < 3) res = res.concat(await ovSearch(q, "&excluded_source=wikimedia"));
-  } catch (e) { return []; }
-  const seen = new Set(), out = [];
-  res.forEach(it => { if (out.length >= 6 || seen.has(it.id) || (it.width && it.width < 800)) return; seen.add(it.id);
-    out.push({ src: it.thumbnail || it.url, full: it.url, cap: it.title || "", by: it.creator || "", lic: (it.license || "").toUpperCase(), page: it.foreign_landing_url || it.url }); });
-  if (out.length) { photoMem[q] = out; store.set("ovgal", photoMem); }
+  let out = [];
+  try { out = (await cmSearch(q)).slice(0, 6); } catch (e) { }
+  if (out.length < 2) {
+    try {
+      const res = await ovSearch(q, "");
+      res.forEach(it => { if (out.length >= 6 || (it.width && it.width < 800)) return;
+        out.push({ src: it.thumbnail || it.url, full: it.url, cap: it.title || "", by: it.creator || "", lic: (it.license || "").toUpperCase(), page: it.foreign_landing_url || it.url }); });
+    } catch (e) { }
+  }
+  if (out.length) { photoMem[q] = out; store.set("cmgal", photoMem); }
   return out;
 }
 function hydrateImages(root) {
