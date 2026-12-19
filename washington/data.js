@@ -78,13 +78,13 @@ const DAYS = [
      { t: "17:00", n: "The White House מ-Lafayette Square", ll: P.whitehouse, i: "📸", addr: "Lafayette Square, Washington, DC 20006",
        x: "צילום של הצד הצפוני, ואז הליכה דרומה ל-Ellipse לצד הדרומי." },
      { t: "17:20", n: "National Christmas Tree", ll: P.tree, i: "🎄", addr: "National Christmas Tree, The Ellipse, 15th St NW & E St NW, Washington, DC",
-       x: "כבר חשוך, העץ דולק. מופע אורות ומוזיקה כל 30 דקות. מכאן רואים את האובליסק מואר, זה הצילום שלו להיום." },
+       x: "כבר חשוך, העץ דולק. מופע אורות ומוזיקה כל 30 דקות. משם ממשיכים לאובליסק." },
+     { t: "17:50", n: "Washington Monument", ll: P.monument, i: "🗼", addr: "Washington Monument, 2 15th St NW, Washington, DC 20024",
+       metro: "5-10 דק' הליכה מהעץ", x: "בלילה האובליסק מואר וזה הצילום הכי יפה שלו. הולכים מהעץ דרומה עד הבסיס, עם הדגלים מסביב. מבחוץ בלבד." },
      { t: "18:30", n: "ארוחת ערב ליד המלון", ll: P.silver, i: "🍽️", uber: true, addr: "Navy Yard, Washington, DC 20003",
        x: "Uber חזרה ל-Navy Yard. אפשרויות בלשונית אוכל, כולל Any Day Now ו-Silver Diner." }
    ],
    opt: [
-     { n: "Washington Monument", ll: P.monument, i: "🗼", tag: "צילום מה-Ellipse", addr: "Washington Monument, 2 15th St NW, Washington, DC 20024",
-       x: "יצא מהמסלול כדי להספיק את People's House. רואים אותו מואר מהעץ.", f: "רק אם Air and Space נגמר מוקדם." },
      { n: "Library of Congress", ll: P.loc, i: "📚", tag: "ליד הקפיטול", addr: "Library of Congress Thomas Jefferson Building, 10 First St SE, Washington, DC 20540",
        x: "האולם הכי מפואר בעיר, ממש מאחורי הקפיטול. מקושר במנהרה מה-Capitol Visitor Center.",
        f: "פתוח שלישי עד שבת 10:00-17:00, דורש כרטיס חינם בשעה קבועה. מוסיף כ-45 דקות." },
@@ -96,7 +96,7 @@ const DAYS = [
    ],
    optBase: { ll: P.capitol, n: "מהקפיטול" },
    alerts: [
-     { lvl: "warn", t: "<b>עודכן ב-13:45, יוצאים מהקפיטול:</b> כבר אכלנו, אז אין עצירת צהריים. הגן הבוטני ואז Air and Space. האובליסק רק כצילום מהעץ בערב. לבדוק עכשיו אם הכרטיס של 12:00 עדיין תקף, ואם לא, להזמין כרטיס ל-15:00." },
+     { lvl: "warn", t: "<b>עודכן ב-13:45, יוצאים מהקפיטול:</b> כבר אכלנו, אז אין עצירת צהריים. הגן הבוטני ואז Air and Space. אחרי העץ הולכים לאובליסק המואר, 5-10 דקות הליכה. לבדוק עכשיו אם הכרטיס של 12:00 עדיין תקף, ואם לא, להזמין כרטיס ל-15:00." },
      { lvl: "warn", t: "<b>The People's House נסגר ב-17:00.</b> לצאת מ-Air and Space עד 16:00. אם אין כרטיסים ל-Air and Space, נכנסים במקום למוזיאון האינדיאני השכן, ומגיעים ל-People's House מוקדם." },
      { lvl: "good", t: "<b>המסלול הולך ממזרח למערב בלי לחזור אחורה:</b> Capitol Hill, הקפיטול, הגן הבוטני, לאורך ה-Mall ל-Air and Space, האובליסק, ומשם צפונה לבית הלבן ולעץ." },
      ALERTS[0]
@@ -122,8 +122,10 @@ const DAYS = [
  { d: "2026-12-20", dow: "ראשון", scene: "zoo", wx: ["dc"], title: "מוזיאון הטבע, ה-Wharf ו-ZooLights", sleep: "Residence Inn, השכמה ב-04:30 🏨",
    stops: [
      { t: "08:30", n: "ארוחת בוקר במלון", ll: P.hotel, i: "🍳", addr: HOTEL_ADDR, x: "ארוחת הבוקר כלולה בהזמנה." },
-     { t: "10:00", n: "National Museum of Natural History", ll: P.nmnh, i: "🦖", uber: true, addr: "National Museum of Natural History, 10th St & Constitution Ave NW, Washington, DC 20560",
-       metro: "או קו ירוק מ-Navy Yard ל-Archives", x: "להגיע בפתיחה. דינוזאורים, יהלום התקווה, ה-Ocean Hall והפיל ברוטונדה. חינם, בלי כרטיסים." },
+     { t: "09:15", n: "Eastern Market", ll: P.market, i: "🧺", uber: true, addr: "Eastern Market, 225 7th St SE, Washington, DC 20003",
+       x: "השוק המקורה מ-1873, ובראשון יש גם שוק פשפשים ושוק אמנים בחוץ, פתוחים מ-9:00. כ-45 דקות, ואז Uber למוזיאון הטבע." },
+     { t: "10:15", n: "National Museum of Natural History", ll: P.nmnh, i: "🦖", uber: true, addr: "National Museum of Natural History, 10th St & Constitution Ave NW, Washington, DC 20560",
+       metro: "או קו ירוק מ-Navy Yard ל-Archives", x: "רבע שעה אחרי הפתיחה, עדיין לא צפוף. דינוזאורים, יהלום התקווה, ה-Ocean Hall והפיל ברוטונדה. חינם, בלי כרטיסים." },
      { t: "12:30", n: "צהריים במוזיאון", ll: P.nmnh, i: "🥪", addr: "National Museum of Natural History, 10th St & Constitution Ave NW, Washington, DC 20560",
        x: "יש בתי קפה בתוך המוזיאון, לא צריך לצאת ולחפש." },
      { t: "13:30", n: "חזרה למלון לאריזה", ll: P.hotel, i: "🧳", uber: true, addr: HOTEL_ADDR,
