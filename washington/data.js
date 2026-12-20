@@ -117,7 +117,7 @@ const DAYS = [
    ],
    eventsNote: "נבדק ב-18.12.2026 מאתרים רשמיים, washington.org ו-Frommer's." },
 
- { d: "2026-12-20", dow: "ראשון", scene: "zoo", wx: ["dc"], title: "מוזיאון הטבע, ה-Wharf ו-ZooLights", sleep: "Residence Inn, השכמה ב-04:30 🏨",
+ { d: "2026-12-20", dow: "ראשון", scene: "zoo", wx: ["dc"], title: "מוזיאון הטבע, האובליסק, לינקולן ו-ZooLights", sleep: "Residence Inn, השכמה ב-04:30 🏨",
    stops: [
      { t: "08:30", n: "ארוחת בוקר במלון", ll: P.hotel, i: "🍳", addr: HOTEL_ADDR, x: "ארוחת הבוקר כלולה בהזמנה." },
      { t: "09:15", n: "Eastern Market", ll: P.market, i: "🧺", uber: true, addr: "Eastern Market, 225 7th St SE, Washington, DC 20003",
