@@ -328,7 +328,7 @@ function renderDay() {
    ${d.events && d.events.length ? `<details class="more" id="ev-${d.d}"><summary>מה קורה בסביבה (${d.events.length})</summary>
      <div class="evts">${d.events.map(e => `<div class="evt"><b>${esc(e.n)}</b><span>${esc(e.w)} · ${esc(e.t)}</span>${e.x ? `<span>${esc(e.x)}</span>` : ""}</div>`).join("")}</div>${d.eventsNote ? `<p class="src">${esc(d.eventsNote)}</p>` : ""}</details>` : ""}`;
 }
-const APP_VERSION = "2026.12.25-1";
+const APP_VERSION = "2026.12.25-2";
 async function forceUpdate() {
   toast("מעדכן…");
   try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k);
