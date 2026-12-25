@@ -33,7 +33,7 @@ button{border:0;font:inherit;font-weight:800;color:#fff;background:#17263acc;bor
 <div id="top"><div id="goal"></div><button id="inf" aria-label="Free build">&#8734;</button><button id="q" aria-label="Help">?</button></div>
 <button class="pad" id="L">&#9664;</button><button class="pad" id="R">&#9654;</button><button class="pad" id="J">&#9650;</button>
 <div id="hp"></div><button id="sun">&#9728; END NIGHT</button><div id="boss">LAVA KING<i><u></u></i></div><div id="lvl"><b></b><span></span></div><div id="bar"></div>
-<div id="help"><div><h1>Block World</h1><button id="go">PLAY</button><p class="h">Pick a level</p><div class="row" id="dots"></div><p class="h" id="lt"></p><p class="h" style="margin-top:8px">How hard?</p><div class="row" id="df"></div><p class="h">Night</p><div class="row" id="nt"></div><ol>
+<div id="help"><div><h1>Block World <small class="ver" style="font-size:18px;color:#d3202f">v5</small></h1><button id="go">PLAY</button><p class="h">Pick a level</p><div class="row" id="dots"></div><p class="h" id="lt"></p><p class="h" style="margin-top:8px">How hard?</p><div class="row" id="df"></div><p class="h">Night</p><div class="row" id="nt"></div><ol>
 <li>Use the arrows to walk and jump.</li><li>Tap a block to dig it.</li><li>Pick a block below. Tap an empty spot to build.</li>
 <li>Tap TNT to light it, then run!</li><li>Tap an animal to feed it. It will follow you!</li><li>Monsters come at night. Tap them to fight! Too dark? Press END NIGHT.</li><li>Finish 10 levels. The last one is a BOSS!</li><li>Press &#8734; for endless blocks.</li></ol>
 <button id="face">My face on the player</button><input id="file" type="file" accept="image/*" hidden>
@@ -93,7 +93,7 @@ const btns=[];for(let i=1;i<13;i++){const b=document.createElement('button');b.s
 [4,9,10,11,12,3,2,1,5,6,7,8].forEach(i=>$('bar').append(btns[i][0]));
 function bar(){for(let i=1;i<13;i++){btns[i][0].className=i==sel?'on':'';btns[i][1].textContent=free?'\u221e':inv[i]}$('inf').className=free?'on':'';dirty=false}
 let T=40,vw,vh,D,cx=0,cy=0;const nightC=document.createElement('canvas');
-function size(){D=Math.min(devicePixelRatio||1,2);vw=innerWidth;vh=innerHeight;cv.width=vw*D;cv.height=vh*D;T=Math.max(28,Math.min(vw,vh)/11);nightC.width=vw/4;nightC.height=vh/4}
+function size(){D=Math.min(devicePixelRatio||1,2);vw=cv.clientWidth||innerWidth;vh=cv.clientHeight||innerHeight;cv.width=vw*D;cv.height=vh*D;T=Math.max(28,Math.min(vw,vh)/11);nightC.width=vw/4;nightC.height=vh/4}
 addEventListener('resize',size);size();
 const hit=(x,y)=>{for(let a=Math.floor(x-.32);a<=Math.floor(x+.32);a++)for(let b=Math.floor(y-1.7);b<=Math.floor(y-.001);b++)if(at(a,b))return true;return false};
 const ROM='';
@@ -210,7 +210,7 @@ function draw(){const n=Math.max(0,Math.min(1,-Math.sin(time/45)*1.6)),mix=(a,b)
   L(X*k,(Y-T)*k,T*3.5*k);for(let y=y0-5;y<=y0+vh/T+5;y++)for(let x=x0-5;x<=x0+vw/T+5;x++)if(x>=0&&x<W&&at(x,y)==11)L(((x+.5)*T-cx)*k,((y+.5)*T-cy)*k,T*5*k);
   g.imageSmoothingEnabled=true;g.drawImage(nightC,0,0,vw,vh)}}
 if(!load())fresh();herd();dots();
-let pt=performance.now(),sv=0;function loop(t){let dt=Math.min(.05,(t-pt)/1000);pt=t;if($('help').style.display!='none')dt=0;
+let pt=performance.now(),sv=0;function loop(t){if(cv.clientWidth&&(cv.clientWidth!=vw||cv.clientHeight!=vh))size();let dt=Math.min(.05,(t-pt)/1000);pt=t;if($('help').style.display!='none')dt=0;
  for(let i=0;i<2;i++)if(dt){step(dt/2);stepMobs(dt/2)}goals();$('hp').textContent='\u2665'.repeat(hp)+'\u2661'.repeat(5-hp);if(dirty)bar();draw();sv+=dt;if(sv>4){sv=0;save()}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden){save();keys={}}});
 </script><div id="off" style="position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);background:#2f8f46;color:#fff;font:800 18px system-ui;padding:12px 18px;border-radius:12px;z-index:99;display:none;pointer-events:none">Ready for offline!</div><script>if('serviceWorker'in navigator){let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&document.getElementById('help').style.display!='none')location.reload();had=true});navigator.serviceWorker.register('sw.js');navigator.serviceWorker.ready.then(()=>caches.match('./')).then(r=>{if(r&&navigator.onLine){const o=document.getElementById('off');o.style.display='block';setTimeout(()=>o.style.display='none',3500)}})}</script></body></html>
