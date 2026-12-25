@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Update Block World</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#8fd0f5;font-family:system-ui,sans-serif;color:#17263a}div{background:#fff;border-radius:18px;padding:24px;margin:16px;max-width:340px;width:100%;text-align:center}h1{margin:0 0 10px;font-size:26px}p{font-size:18px;margin:8px 0}a{display:block;margin-top:16px;background:#2f8f46;color:#fff;font-weight:800;font-size:20px;padding:15px;border-radius:12px;text-decoration:none}a[hidden]{display:none}small{color:#46566a;font-size:14px}</style></head><body><div><h1>Block World 3D</h1><p id="s">Updating...</p><small id="w"></small><a id="g" href="../block-world-3d/" hidden>PLAY</a></div>
+<script>
+(async()=>{const $=i=>document.getElementById(i),G='../block-world-3d/',wait=(p,t)=>Promise.race([p,new Promise((_,n)=>setTimeout(n,t))]);
+try{const n=JSON.parse(localStorage.getItem('bw3d-worlds')||'null');const c=n&&n.list?n.list.length:localStorage.getItem('blockworld3d')?1:0;$('w').textContent=c?'Your saved worlds: '+c+'. They stay safe.':'No saved world in this browser.'}catch(e){}
+let ver='';
+try{const r=await wait(fetch(G+'sw.js?u='+Date.now(),{cache:'no-store'}),12000);const t=await r.text();ver=(t.match(/bw3d-(\d+)/)||[])[1]||'';if(!r.ok||!ver)throw 0;
+ // only drop the old copy once the new one can be reached
+ if('serviceWorker'in navigator)for(const r of await navigator.serviceWorker.getRegistrations())if(r.scope.includes('/block-world'))await r.unregister();
+ if(window.caches)for(const k of await caches.keys())if(/^bw[23]d-/.test(k))await caches.delete(k);
+ for(const f of['','manifest.json','icon.png'])await wait(fetch(G+f,{cache:'reload'}),20000);
+ $('s').textContent='Version '+ver+' is ready!'}catch(e){$('s').textContent='No internet right now. Try again later. You can still play.'}
+$('g').hidden=false})()
+</script></body></html>
