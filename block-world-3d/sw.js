@@ -1,4 +1,4 @@
-const C='bw3d-9',F=['./','manifest.json','icon.png'];
+const C='bw3d-10',F=['./','manifest.json','icon.png'];
 const get=u=>fetch(new Request(u,{cache:'no-cache'}));
 addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('bw3d-')&&x!=C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
