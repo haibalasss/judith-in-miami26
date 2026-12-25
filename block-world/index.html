@@ -98,10 +98,10 @@ addEventListener('resize',size);size();
 const hit=(x,y)=>{for(let a=Math.floor(x-.32);a<=Math.floor(x+.32);a++)for(let b=Math.floor(y-1.7);b<=Math.floor(y-.001);b++)if(at(a,b))return true;return false};
 const ROM='';
 let mobs=[],hp=5,hurt=0,heal=0,spawn=2,fed=0,beat=0,face=null;
-const MT={pig:[.45,.8],cow:[.6,1.1],sheep:[.5,1],hen:[.28,.6],slime:[.45,.8],bug:[.55,.6],ghost:[.4,1.3],boss:[.95,2.7]},bad=k=>k=='slime'||k=='bug'||k=='ghost'||k=='boss',night=()=>goal==6||goal==9||-Math.sin(time/45)>.15;
+const MT={pig:[.45,.8],cow:[.6,1.1],sheep:[.5,1],hen:[.28,.6],slime:[.45,.8],bug:[.55,.6],ghost:[.4,1.3],stag:[.55,1.9],boss:[.95,2.7]},bad=k=>k=='slime'||k=='bug'||k=='ghost'||k=='stag'||k=='boss',night=()=>goal==6||goal==9||-Math.sin(time/45)>.15;
 const mhit=(m,x,y)=>{const[h,t]=MT[m.k];for(let a=Math.floor(x-h);a<=Math.floor(x+h);a++)for(let b=Math.floor(y-t);b<=Math.floor(y-.001);b++)if(at(a,b))return true;return false};
 function floorAt(x){let y=1,leaf=false;while(y<H-1){const v=at(x,y);if(v==5)leaf=true;else if(v&&!(v==4&&leaf))break;y++}return y}
-function addMob(k,x0){for(const o of [0,1,-1,2,-2,3,-3,4,-4]){const x=Math.max(2,Math.min(W-3,x0+o)),m={k,x,y:floorAt(Math.floor(x)),vx:0,vy:0,f:1,hp:bad(k)?3:1,t:0,d:0,pet:false,flash:0,love:0,g:false};for(let i=0;i<2&&mhit(m,m.x,m.y);i++)m.y--;if(!mhit(m,m.x,m.y)){mobs.push(m);return m}}}
+function addMob(k,x0){for(const o of [0,1,-1,2,-2,3,-3,4,-4]){const x=Math.max(2,Math.min(W-3,x0+o)),m={k,x,y:floorAt(Math.floor(x)),vx:0,vy:0,f:1,hp:k=='stag'?4:bad(k)?3:1,cd:2.6,t:0,d:0,pet:false,flash:0,love:0,g:false};for(let i=0;i<2&&mhit(m,m.x,m.y);i++)m.y--;if(!mhit(m,m.x,m.y)){mobs.push(m);return m}}}
 function herd(){mobs=[];['pig','cow','sheep','hen','pig','cow','sheep','hen','hen','pig','sheep','cow'].forEach((k,i)=>addMob(k,i<4?P.x+[-5,5,-9,8][i]:8+Math.random()*(W-16)))}
 function tapMob(px,py){const m=[...mobs].sort((a,b)=>bad(b.k)-bad(a.k)).find(m=>{const[h,t]=MT[m.k];return Math.abs(px-m.x)<h+.3&&py<m.y+.25&&py>m.y-t-.3});if(!m)return false;
  if(Math.hypot(m.x-P.x,m.y-P.y)>6){msg='Too far, walk closer';msgT=1;return true}
@@ -111,12 +111,12 @@ function tapMob(px,py){const m=[...mobs].sort((a,b)=>bad(b.k)-bad(a.k)).find(m=>
  return true}
 function ouch(m){if(hurt>0)return;hurt=1.2;hp--;P.vx=(P.x>m.x?1:-1)*9;P.vy=-6;shake=.2;if(hp<=0){if(goal==9){bossHp=Math.min(BM,bossHp+10);bossT=4;shots=[]}hp=5;hurt=3;mobs=mobs.filter(m=>!bad(m.k));let y=1;while(y<H-1&&!at(90,y))y++;P.x=90.5;P.y=y;P.vx=P.vy=0;msg='Ouch! Back to start';msgT=2}}
 function stepMobs(dt){const n=night();hurt=Math.max(0,hurt-dt);heal+=dt;if(heal>8){heal=0;if(hp<5)hp++}
- spawn-=dt;if(n&&spawn<0&&mobs.filter(m=>bad(m.k)).length<(goal==9?3:4)){spawn=5;addMob(['slime','bug','ghost'][Math.random()*3|0],P.x+(Math.random()<.5?-1:1)*(8+Math.random()*4))}
+ spawn-=dt;if(n&&spawn<0&&mobs.filter(m=>bad(m.k)).length<(goal==9?3:4)){spawn=5;addMob(['slime','bug','ghost','stag','stag'][Math.random()*5|0],P.x+(Math.random()<.5?-1:1)*(8+Math.random()*4))}
  duty(dt);stepShots(dt);
  for(const m of [...mobs]){if(m.k=='boss'){stepBoss(m,dt);continue}const b=bad(m.k),dx=P.x-m.x;m.flash-=dt;m.love-=dt;m.t-=dt;
   if(b&&(!n||Math.abs(dx)>25)){mobs.splice(mobs.indexOf(m),1);for(let i=0;i<8;i++)spark(m.x,m.y-.5,'#ccd',5);continue}
   if(b)m.d=Math.sign(dx);else if(m.pet&&Math.abs(dx)<18)m.d=Math.abs(dx)>2.2?Math.sign(dx):0;else if(m.t<0){m.t=1+Math.random()*3;m.d=[-1,0,0,1][Math.random()*4|0]}
-  if(m.d)m.f=m.d;const v=m.d*(b?{slime:1.8,bug:2.6,ghost:1.4}[m.k]:m.pet?3.6:1);m.vx+=(v-m.vx)*Math.min(1,dt*5);
+  if(m.d)m.f=m.d;let v=m.d*(b?{slime:1.8,bug:2.6,ghost:1.4,stag:1.2}[m.k]:m.pet?3.6:1);if(m.k=='stag'){m.cd-=dt;if(m.cd<0)m.cd=Math.abs(dx)<12?3.4:1;if(m.cd>1.9&&m.cd<=2.8){if(!m.ang)m.ang=m.d||1;v=m.ang*8;m.f=m.ang}else{m.ang=0;if(m.cd>2.8)v=0}}m.vx+=(v-m.vx)*Math.min(1,dt*5);
   if(m.k=='ghost'){m.x+=m.vx*dt;m.y+=(Math.max(-1.6,Math.min(1.6,P.y-.2-m.y))+Math.sin(time*3)*.6)*dt}
   else{m.vy=Math.min(m.vy+26*dt,18);const nx=m.x+m.vx*dt;if(!mhit(m,nx,m.y))m.x=nx;else if(m.g)m.vy=-8.5;
    if(m.k=='slime'&&m.g&&Math.random()<dt*2)m.vy=-7;
@@ -143,6 +143,7 @@ function drawMobs(){for(const s of shots){g.fillStyle='#ff6a1f';g.fillRect((s.x-
  if(m.k=='slime'){const q=m.g?0:1;r('#a35bd6',-4.5+q*.5,-7-q,9-q,7+q);r('#c98cf0',-3.5,-6.2-q,2.5,1.5);r('#fff',.2,-5,1.5,1.8);r('#fff',2.6,-5,1.5,1.8);r('#222',.9,-4.4,.8,1);r('#222',3.3,-4.4,.8,1);r('#4d1f70',.8,-2.2,3,.8)}
  if(m.k=='bug'){for(const a of[-4,-1.5,1,3])r('#1f3a3d',a+w,-3,.8,3);r('#2d6a6e',-5.5,-5.5,8,3.5);r('#3d8f8a',1.5,-6,4,3.8);r('#ffde3b',3,-5.3,.9,.9);r('#ffde3b',4.4,-5.3,.9,.9);r('#ff8a3b',-4,-5.5,1.2,1.5)}
  if(m.k=='ghost'){g.globalAlpha=.85;r('#dfe8ff',-4,-13,8,11);r('#dfe8ff',-4,-2+w*.4,2,1.6);r('#dfe8ff',-1,-2-w*.4,2,1.6);r('#dfe8ff',2,-2+w*.4,2,1.6);r('#39415f',-.4,-10,1.5,2);r('#39415f',2,-10,1.5,2);r('#39415f',.4,-6.6,2.2,1.8);g.globalAlpha=1}
+ if(m.k=='stag'){const c=m.cd>1.9?'#e4feff':'#5fd4ea',h=m.cd>1.9?2:0;legs('#3c4a52',-5,3,9);r('#4a5a63',-6,-14,12,5.6);for(const a of[-4,-2,0])r(c,a,-13,.6,3.4);r('#5b6c75',3.5,-18+h,3,6);r('#d9dccf',4,-20+h,6,3.4);r(c,6,-19.2+h,1,1);r(c,4.6,-25+h,.8,5);r(c,2,-24+h,3,.8);r(c,2,-27+h,.8,3.4);r(c,5,-23+h,3.4,.8);r(c,7.8,-26+h,.8,3.4);r('#d9dccf',-7,-14.5,1.4,2)}
  if(m.k=='boss'){const o=m.hp<=BM*.4?'#ffcf3f':'#ff6a1f';r('#2a2228',-7+w*2,-6,5,6);r('#2a2228',2-w*2,-6,5,6);r('#3b3038',-9,-19,18,13.5);r('#2a2228',-12,-18+w,4,11);r('#2a2228',8,-18-w,4,11);r(o,-6,-16,2,6);r(o,-4,-12,5,1.6);r(o,3,-15,1.6,7);r(o,-11,-9+w,2,2);r('#3b3038',-5.5,-26,12,7.5);r(o,-1,-24,2.4,2);r(o,3.2,-24,2.4,2);r('#120c10',-1,-21,7,1.6);r('#ffd23f',-5.5,-28,12,2.2);r('#ffd23f',-5.5,-30,2,2.2);r('#ffd23f',-.5,-30.5,2,2.7);r('#ffd23f',4.5,-30,2,2.2)}
  if(m.love>0){g.fillStyle='#ff4767';g.font=`${T*.6}px sans-serif`;g.textAlign='center';g.fillText('\u2665',X,Y-(MT[m.k][1]+.4)*T)}}}
 let im=null,ox=0,oy=0,ds=null;
