@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Block World connection test</title><style>body{font:18px system-ui;padding:20px;max-width:600px}p{margin:8px 0}.ok{color:#1f7a3a;font-weight:700}.no{color:#b3261e}</style></head><body><h1>Connection test</h1><div id="o"></div><script>
+const TE=new TextEncoder,TD=new TextDecoder,hex=u=>Array.from(u,v=>v.toString(16).padStart(2,'0')).join('');
+function mq(url,sub,up,got,down){let ws,buf=new Uint8Array(0),ping,dead=false;const cat=(...a)=>{const r=new Uint8Array(a.reduce((n,q)=>n+q.length,0));let o=0;for(const q of a){r.set(q,o);o+=q.length}return r},S=t=>{const b=TE.encode(t);return cat([b.length>>8,b.length&255],b)},pk=(h,b)=>{const l=[];let n=b.length;do{let q=n%128;n=n>>7;if(n)q|=128;l.push(q)}while(n);return cat([h],l,b)};
+ const end=()=>{if(dead)return;dead=true;clearInterval(ping);try{ws.close()}catch(e){}down&&down()};
+ try{ws=new WebSocket(url,'mqtt')}catch(e){setTimeout(end,0);return{pub(){},end,full:()=>false}}ws.binaryType='arraybuffer';const send=b=>{if(ws.readyState==1)ws.send(b)};
+ ws.onopen=()=>send(pk(16,cat(S('MQTT'),[4,url.includes('shiftr')?194:2,0,60],S('bw'+hex(crypto.getRandomValues(new Uint8Array(9)))),...(url.includes('shiftr')?[S('public'),S('public')]:[]))));ws.onclose=ws.onerror=end;
+ ws.onmessage=e=>{buf=cat(buf,new Uint8Array(e.data));for(;;){let n=0,m=1,i=1,ok=false;while(i<buf.length&&i<5){const q=buf[i++];n+=(q&127)*m;m*=128;if(!(q&128)){ok=true;break}}if(!ok||buf.length<i+n)return;const h=buf[0]>>4,b=buf.slice(i,i+n);buf=buf.slice(i+n);
+  if(h==2){if(b[1])return end();send(pk(130,cat([0,1],S(sub),[0])));ping=setInterval(()=>send(new Uint8Array([192,0])),25000)}else if(h==9)up&&up();else if(h==3){const l=b[0]*256+b[1];got(TD.decode(b.subarray(2,2+l)),b.subarray(2+l))}}};
+ return{pub:(t,b)=>send(pk(48,cat(S(t),b))),end,full:()=>ws.bufferedAmount>150000}}
+
+const L=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt','wss://mqtt.eclipseprojects.io/mqtt','wss://public.cloud.shiftr.io','wss://broker-cn.emqx.io:8084/mqtt','wss://mqtt.flespi.io/mqtt'];
+for(const u of L){const p=document.createElement('p');p.textContent=u+' : waiting';o.append(p);const t='hbw3d/test/'+hex(crypto.getRandomValues(new Uint8Array(8)));let n=0,sum=0,at=0,st=performance.now(),up=0;const go=()=>{at=performance.now();m.pub(t,new Uint8Array(3000))};
+const m=mq(u,t,()=>{up=performance.now()-st;go()},(a,b)=>{sum+=performance.now()-at;n++;p.className='ok';p.textContent=u+' : WORKS, open '+Math.round(up)+' ms, round trip '+Math.round(sum/n)+' ms x'+n;if(n<20)go();else m.end()},()=>{if(!n){p.className='no';p.textContent=u+' : closed after '+Math.round(performance.now()-st)+' ms, up '+Math.round(up)}});}
+</script></body></html>
