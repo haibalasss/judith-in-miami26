@@ -4,7 +4,7 @@
 (async()=>{const $=i=>document.getElementById(i),G='../block-world-3d/',wait=(p,t)=>Promise.race([p,new Promise((_,n)=>setTimeout(n,t))]);
 try{const n=JSON.parse(localStorage.getItem('bw3d-worlds')||'null');const c=n&&n.list?n.list.length:localStorage.getItem('blockworld3d')?1:0;$('w').textContent=c?'Your saved worlds: '+c+'. They stay safe.':'No saved world in this browser.'}catch(e){}
 let ver='';
-try{const r=await wait(fetch(G+'sw.js?u='+Date.now(),{cache:'no-store'}),12000);const t=await r.text();ver=(t.match(/bw3d-(\d+)/)||[])[1]||'';if(!r.ok||!ver)throw 0;
+try{const r=await wait(fetch(G+'sw.js?u='+Date.now(),{cache:'no-store'}),12000);const t=await r.text();ver=(t.match(/bw3d-r?(\d+)/)||[])[1]||'';if(!r.ok||!ver)throw 0;
  // only drop the old copy once the new one can be reached
  if('serviceWorker'in navigator)for(const r of await navigator.serviceWorker.getRegistrations())if(r.scope.includes('/block-world'))await r.unregister();
  if(window.caches)for(const k of await caches.keys())if(/^bw[23]d-/.test(k))await caches.delete(k);
