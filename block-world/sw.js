@@ -1,4 +1,4 @@
-const C='bw2d-r13',F=['./','manifest.json','icon.png'];
+const C='bw2d-r14',F=['./','manifest.json','icon.png'];
 const get=u=>fetch(new Request(u,{cache:'no-cache'}));
 // phones that already have a new enough game are never refreshed from here: they take the new one the next time they open it
 let first=true;const old=async()=>{const k=(await caches.keys()).filter(x=>x.startsWith(C.split('-')[0]+'-')&&x!=C);const n=k.map(x=>+(x.match(/-r?(\d+)/)||[])[1]||0);first=!n.length||Math.min(...n)<8;return first};
